@@ -1,212 +1,310 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Servers | EaglerWin</title>
-    <style>
-        :root {
-            --bg-dark: #150605;
-            --fire-orange: #ff8a24;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090c">
+  <title>Eagler.win | Server List</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #09090c;
+      --line: #27252c;
+      --text: #f0eee9;
+      --muted: #89868e;
+      --gold: #c4a66a;
+      --violet: #8c75b7;
+      --display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --body: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
 
-        * {
-            box-sizing: border-box;
-        }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background: radial-gradient(ellipse at 68% 42%, rgb(91 67 114 / 8%), transparent 48%), radial-gradient(ellipse at 17% 95%, rgb(169 130 66 / 7%), transparent 39%), var(--ink);
+      color: var(--text);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { font: inherit; }
+    .topbar {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 42px;
+      border-bottom: 1px solid rgb(255 255 255 / 7%);
+      background: rgb(9 9 12 / 78%);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgb(196 166 106 / 52%);
+      border-radius: 7px;
+      color: var(--gold);
+      font: 16px var(--display);
+      box-shadow: inset 0 0 15px rgb(196 166 106 / 9%);
+    }
+    .brand-name { font: 19px var(--display); letter-spacing: .03em; }
+    .main-nav { position: relative; display: flex; align-items: center; gap: 32px; height: 100%; }
+    .nav-link {
+      position: relative;
+      display: grid;
+      height: 100%;
+      align-items: center;
+      color: #77747c;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 160ms ease, text-shadow 160ms ease;
+    }
+    .nav-link:hover, .nav-link[aria-current="page"] { color: var(--text); }
+    .nav-link[aria-current="page"]::after {
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), var(--violet));
+      content: "";
+    }
+    .interactive-effects .nav-link[aria-current="page"]::after { display: none; }
+    .interactive-effects .main-nav::after {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: var(--nav-indicator-width, 0px);
+      height: 1px;
+      transform: translateX(var(--nav-indicator-x, 0px));
+      background: linear-gradient(90deg, var(--gold), var(--violet));
+      content: "";
+      pointer-events: none;
+      transition: width 180ms ease, transform 180ms ease;
+    }
+    .interactive-effects .brand:hover,
+    .interactive-effects .copy-button:hover,
+    .interactive-effects button:hover {
+      outline: 1px solid rgb(196 166 106 / 58%);
+      outline-offset: 3px;
+      filter: drop-shadow(0 0 7px rgb(196 166 106 / 35%));
+    }
+    .interactive-effects .brand:hover .brand-mark { border-color: var(--gold); box-shadow: 0 0 13px rgb(196 166 106 / 35%); }
+    .interactive-effects .nav-link:hover { color: var(--text); text-shadow: 0 0 12px rgb(196 166 106 / 38%); }
+    .interactive-effects .server-row:hover { filter: drop-shadow(0 0 7px rgb(196 166 106 / 24%)); }
+    .servers-page { width: min(1120px, 100%); margin: 0 auto; padding: 68px 42px 54px; }
+    .page-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 31px; }
+    .eyebrow { color: #817d84; font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 9px 0 0; font: 42px/1.05 var(--display); font-weight: 400; }
+    .server-count { display: flex; align-items: center; gap: 9px; padding-bottom: 4px; color: #a7a1ab; font-size: 11px; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgb(196 166 106 / 48%); }
+    .list-heading, .server-row { display: grid; grid-template-columns: 48px minmax(190px, 1fr) 110px minmax(235px, 1.1fr) 112px; align-items: center; gap: 16px; }
+    .list-heading { min-height: 40px; padding: 0 19px; color: #817d84; font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+    .server-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .server-row {
+      min-height: 82px;
+      padding: 12px 19px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: linear-gradient(110deg, #121216, #101014);
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+    .server-row:hover { border-color: rgb(196 166 106 / 38%); background: linear-gradient(110deg, #171619, #121116); }
+    .server-index { color: #9c8bb7; font: 14px var(--display); }
+    .server-name { color: #e9e5ed; font: 17px var(--display); }
+    .server-version { color: #a7a1ab; font-size: 11px; }
+    .server-address { min-width: 0; overflow-wrap: anywhere; color: #c4bcb0; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .copy-button {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 10px;
+      border: 1px solid rgb(196 166 106 / 38%);
+      border-radius: 5px;
+      background: linear-gradient(110deg, rgb(196 166 106 / 8%), rgb(140 117 183 / 7%));
+      color: #e7dfd0;
+      font-size: 10px;
+      cursor: pointer;
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+    .copy-button:hover { border-color: rgb(196 166 106 / 76%); background: linear-gradient(110deg, rgb(196 166 106 / 15%), rgb(140 117 183 / 13%)); }
+    .copy-button:focus-visible, .nav-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .copy-button[data-copied="true"] { border-color: rgb(150 184 144 / 65%); color: #c5dbbf; }
+    .copy-icon { font-size: 14px; line-height: 1; }
+    .copy-status { min-height: 18px; margin: 14px 0 0; color: var(--muted); font-size: 11px; }
 
-        body {
-            min-height: 100vh;
-            margin: 0;
-            padding: 0 20px 88px;
-            display: flex;
-            flex-direction: column;
-            background:
-                radial-gradient(ellipse at 50% 100%, rgba(174, 34, 9, 0.42), transparent 55%),
-                radial-gradient(ellipse at 50% 0%, rgba(90, 18, 10, 0.35), transparent 48%),
-                var(--bg-dark);
-            color: white;
-            font-family: Georgia, 'Times New Roman', serif;
-        }
-
-        .page-nav {
-            width: calc(100% + 40px);
-            min-height: 72px;
-            margin: 0 -20px 40px;
-            padding: 0 max(20px, calc((100% - 940px) / 2));
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            border-bottom: 1px solid rgba(255, 154, 85, 0.3);
-            background: rgba(21, 6, 5, 0.72);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
-            backdrop-filter: blur(16px);
-        }
-
-        .nav-brand {
-            color: #ffd1ae;
-            font: bold 0.95rem 'Segoe UI', sans-serif;
-            white-space: nowrap;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-links a {
-            min-height: 42px;
-            padding: 0 16px;
-            display: inline-flex;
-            align-items: center;
-            border: 1px solid transparent;
-            border-radius: 7px;
-            color: #f7d8c4;
-            font: 600 0.92rem 'Segoe UI', sans-serif;
-            text-decoration: none;
-            transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-        }
-
-        .nav-links a:hover,
-        .nav-links a[aria-current="page"] {
-            border-color: rgba(255, 154, 85, 0.42);
-            background: rgba(255, 116, 52, 0.13);
-            color: #ffb879;
-        }
-
-        .nav-links a:focus-visible {
-            outline: 2px solid #ffc06a;
-            outline-offset: 3px;
-        }
-
-        main {
-            width: 100%;
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .content-page {
-            width: min(100%, 760px);
-            padding: 38px;
-            border: 1px solid rgba(255, 138, 36, 0.5);
-            border-radius: 10px;
-            background: linear-gradient(135deg, rgba(73, 22, 14, 0.76), rgba(24, 8, 7, 0.82));
-            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
-        }
-
-        h1 {
-            margin: 10px 0 18px;
-            font-size: 3rem;
-            line-height: 1.05;
-            background: linear-gradient(110deg, #fff1d5, #ff9a3c 55%, #ff4025);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        h3 {
-            margin: 0;
-            color: #ff9a62;
-            font: 0.85rem 'Segoe UI', sans-serif;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        p {
-            color: #f4d4c2;
-            font: 1rem/1.7 'Segoe UI', sans-serif;
-        }
-
-        .server-list {
-            margin: 26px 0 0;
-            padding: 0;
-            list-style: none;
-            font-family: 'Segoe UI', sans-serif;
-        }
-
-        .server-list li {
-            padding: 16px 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            border-top: 1px solid rgba(255, 154, 85, 0.24);
-        }
-
-        .server-list strong {
-            color: #fff1d5;
-        }
-
-        .server-list span {
-            color: #ffb879;
-            overflow-wrap: anywhere;
-            text-align: right;
-        }
-
-        @media (max-width: 480px) {
-            .page-nav {
-                min-height: 64px;
-                margin-bottom: 28px;
-                gap: 8px;
-            }
-
-            .nav-brand {
-                font-size: 0.8rem;
-            }
-
-            .nav-links {
-                gap: 0;
-            }
-
-            .nav-links a {
-                padding: 0 9px;
-                font-size: 0.82rem;
-            }
-
-            .content-page {
-                padding: 28px 22px;
-            }
-
-            h1 {
-                font-size: 2.15rem;
-            }
-
-            .server-list li {
-                align-items: flex-start;
-                flex-direction: column;
-                gap: 6px;
-            }
-
-            .server-list span {
-                text-align: left;
-            }
-        }
-    </style>
+    @media (max-width: 760px) {
+      .topbar { height: 64px; padding: 0 19px; }
+      .main-nav { gap: 16px; }
+      .nav-link { font-size: 10px; letter-spacing: .04em; }
+      .brand-name { font-size: 17px; }
+      .servers-page { padding: 42px 19px 36px; }
+      .list-heading, .server-row { grid-template-columns: 34px minmax(150px, 1fr) 90px minmax(205px, 1.1fr) 96px; gap: 10px; }
+      .list-heading { padding: 0 12px; font-size: 8px; }
+      .server-row { padding: 12px; }
+      .server-name { font-size: 15px; }
+      .server-address { font-size: 10px; }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 0 14px; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 25px; height: 25px; }
+      .main-nav { gap: 12px; }
+      .nav-link { font-size: 9px; }
+      .servers-page { padding: 34px 14px 28px; }
+      .page-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 19px; }
+      h1 { font-size: 35px; }
+      .list-heading { display: none; }
+      .server-list { gap: 8px; }
+      .server-row { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 8px 10px; min-height: 0; padding: 13px 12px; }
+      .server-index { grid-row: 1; }
+      .server-name { grid-column: 2; grid-row: 1; font-size: 15px; }
+      .server-version { grid-column: 2; grid-row: 2; font-size: 10px; }
+      .server-address { grid-column: 2; grid-row: 3; font-size: 10px; }
+      .copy-button { grid-column: 3; grid-row: 1 / span 2; min-height: 34px; }
+      .copy-icon { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
-<body>
-    <header class="page-nav">
-        <span class="nav-brand">Eaglercraft</span>
-        <nav class="nav-links" aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="servers.html" aria-current="page">Servers</a>
-        </nav>
+<body class="interactive-effects">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="Eagler.win home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span class="brand-name">Eagler.win</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="./index.html">Home</a>
+        <a class="nav-link" href="./clients.html">Clients</a>
+        <a class="nav-link" href="./servers.html" aria-current="page">Server List</a>
+        <a class="nav-link" href="./discord.html">Discord</a>
+      </nav>
     </header>
 
-    <main>
-        <section class="content-page" aria-labelledby="servers-title">
-            <h3>Servers</h3>
-            <h1 id="servers-title">Featured servers</h1>
-            <p>These are all of the MessCraft server IP's</p>
-            <ul class="server-list">
-                <li><strong>MessCraft 26.2</strong><span>wss://messcraft.uk</span></li>
-                <li><strong>MessCraft 1.12</strong><span>wss://messcraft.ovh</span></li>
-                <li><strong>MessCraft 1.8</strong><span>wss://x.mess.eu.org</span></li>
-                <li><strong>MessCraft 1.5</strong><span>wss://mess.eu.org</span></li>
-            </ul>
-        </section>
+    <main class="servers-page">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">Find a place to play</div>
+          <h1>Server List</h1>
+        </div>
+        <div class="server-count"><span class="status-dot" aria-hidden="true"></span>4 servers</div>
+      </div>
+
+      <div class="list-heading" aria-hidden="true">
+        <span>No.</span><span>Server</span><span>Version</span><span>Address</span><span></span>
+      </div>
+      <ol class="server-list" aria-label="Eaglercraft servers">
+        <li class="server-row">
+          <span class="server-index">01</span>
+          <span class="server-name">Messcraft 26.2</span>
+          <span class="server-version">26.2</span>
+          <code class="server-address">wss://messcraft.uk</code>
+          <button class="copy-button" type="button" data-address="wss://messcraft.uk" aria-label="Copy Messcraft 26.2 address"><span class="copy-icon" aria-hidden="true">&#10697;</span><span>Copy</span></button>
+        </li>
+        <li class="server-row">
+          <span class="server-index">02</span>
+          <span class="server-name">Messcraft 1.12</span>
+          <span class="server-version">1.12</span>
+          <code class="server-address">wss://messcraft.ovh</code>
+          <button class="copy-button" type="button" data-address="wss://messcraft.ovh" aria-label="Copy Messcraft 1.12 address"><span class="copy-icon" aria-hidden="true">&#10697;</span><span>Copy</span></button>
+        </li>
+        <li class="server-row">
+          <span class="server-index">03</span>
+          <span class="server-name">Messcraft 1.8</span>
+          <span class="server-version">1.8</span>
+          <code class="server-address">wss://x.mess.eu.org</code>
+          <button class="copy-button" type="button" data-address="wss://x.mess.eu.org" aria-label="Copy Messcraft 1.8 address"><span class="copy-icon" aria-hidden="true">&#10697;</span><span>Copy</span></button>
+        </li>
+        <li class="server-row">
+          <span class="server-index">04</span>
+          <span class="server-name">Messcraft 1.5</span>
+          <span class="server-version">1.5</span>
+          <code class="server-address">wss://mess.eu.org/s1</code>
+          <button class="copy-button" type="button" data-address="wss://mess.eu.org/s1" aria-label="Copy Messcraft 1.5 address"><span class="copy-icon" aria-hidden="true">&#10697;</span><span>Copy</span></button>
+        </li>
+      </ol>
+      <p class="copy-status" id="copy-status" aria-live="polite"></p>
     </main>
+  </div>
+
+  <script>
+    const copyButtons = [...document.querySelectorAll(".copy-button")];
+    const copyStatus = document.querySelector("#copy-status");
+
+    async function copyAddress(address) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(address);
+        return;
+      }
+
+      const field = document.createElement("textarea");
+      field.value = address;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.append(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("Clipboard unavailable");
+    }
+
+    copyButtons.forEach(button => {
+      button.addEventListener("click", async () => {
+        const address = button.dataset.address;
+        try {
+          await copyAddress(address);
+          button.dataset.copied = "true";
+          button.lastElementChild.textContent = "Copied";
+          copyStatus.textContent = `${address} copied to clipboard`;
+          window.setTimeout(() => {
+            delete button.dataset.copied;
+            button.lastElementChild.textContent = "Copy";
+          }, 1600);
+        } catch {
+          copyStatus.textContent = "Could not copy address. Select and copy it directly.";
+        }
+      });
+    });
+  </script>
+  <script>
+    (() => {
+      const nav = document.querySelector(".main-nav");
+      if (!nav || !document.querySelector(".interactive-effects")) return;
+      const links = [...nav.querySelectorAll('.nav-link:not([aria-disabled="true"])')];
+      const currentLink = nav.querySelector('.nav-link[aria-current="page"]');
+
+      function moveIndicator(link) {
+        if (!link) return;
+        const navBounds = nav.getBoundingClientRect();
+        const linkBounds = link.getBoundingClientRect();
+        nav.style.setProperty("--nav-indicator-x", `${linkBounds.left - navBounds.left}px`);
+        nav.style.setProperty("--nav-indicator-width", `${linkBounds.width}px`);
+      }
+
+      function restoreIndicator() {
+        moveIndicator(nav.contains(document.activeElement) ? document.activeElement.closest(".nav-link") : currentLink);
+      }
+
+      links.forEach(link => {
+        link.addEventListener("pointerenter", () => moveIndicator(link));
+        link.addEventListener("focus", () => moveIndicator(link));
+      });
+      nav.addEventListener("pointerleave", restoreIndicator);
+      nav.addEventListener("focusout", () => requestAnimationFrame(restoreIndicator));
+      window.addEventListener("resize", restoreIndicator);
+      restoreIndicator();
+    })();
+  </script>
 </body>
 </html>
