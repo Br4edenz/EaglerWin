@@ -87,9 +87,7 @@
       pointer-events: none;
       transition: width 180ms ease, transform 180ms ease;
     }
-    .interactive-effects .brand:hover,
-    .interactive-effects .copy-button:hover,
-    .interactive-effects button:hover {
+    .interactive-effects .brand:hover {
       outline: 1px solid rgb(196 166 106 / 58%);
       outline-offset: 3px;
       filter: drop-shadow(0 0 7px rgb(196 166 106 / 35%));
@@ -126,17 +124,17 @@
       justify-content: center;
       gap: 8px;
       padding: 0 10px;
-      border: 1px solid rgb(196 166 106 / 38%);
+      border: 1px solid transparent;
       border-radius: 5px;
-      background: linear-gradient(110deg, rgb(196 166 106 / 8%), rgb(140 117 183 / 7%));
+      background: linear-gradient(#151419, #151419) padding-box, linear-gradient(115deg, rgb(196 166 106 / 60%), rgb(140 117 183 / 60%)) border-box;
       color: #e7dfd0;
       font-size: 10px;
       cursor: pointer;
-      transition: border-color 160ms ease, background 160ms ease;
+      transition: background 160ms ease;
     }
-    .copy-button:hover { border-color: rgb(196 166 106 / 76%); background: linear-gradient(110deg, rgb(196 166 106 / 15%), rgb(140 117 183 / 13%)); }
+    .copy-button:hover { background: linear-gradient(#1a1819, #15141a) padding-box, linear-gradient(115deg, rgb(196 166 106 / 95%), rgb(140 117 183 / 95%)) border-box; }
     .copy-button:focus-visible, .nav-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-    .copy-button[data-copied="true"] { border-color: rgb(150 184 144 / 65%); color: #c5dbbf; }
+    .copy-button[data-copied="true"] { background: linear-gradient(#151419, #151419) padding-box, linear-gradient(115deg, rgb(150 184 144 / 90%), rgb(124 157 119 / 90%)) border-box; color: #c5dbbf; }
     .copy-icon { font-size: 14px; line-height: 1; }
     .copy-status { min-height: 18px; margin: 14px 0 0; color: var(--muted); font-size: 11px; }
 
@@ -187,7 +185,7 @@
         <a class="nav-link" href="./index.html">Home</a>
         <a class="nav-link" href="./clients.html">Clients</a>
         <a class="nav-link" href="./servers.html" aria-current="page">Server List</a>
-        <a class="nav-link" href="./discord.html">Discord</a>
+        <a class="nav-link" href="./legal.html">Legal</a>
       </nav>
     </header>
 
@@ -306,5 +304,6 @@
       restoreIndicator();
     })();
   </script>
+  <script src="./starfield.js"></script>
 </body>
 </html>
