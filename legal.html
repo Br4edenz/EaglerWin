@@ -12,8 +12,6 @@
       --line: #27252c;
       --text: #f0eee9;
       --muted: #89868e;
-      --gold: #c4a66a;
-      --violet: #8c75b7;
       --display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
       --body: "Avenir Next", Avenir, "Segoe UI", sans-serif;
     }
@@ -23,7 +21,7 @@
       min-width: 320px;
       min-height: 100vh;
       margin: 0;
-      background: radial-gradient(ellipse at 68% 42%, rgb(91 67 114 / 8%), transparent 48%), radial-gradient(ellipse at 17% 95%, rgb(169 130 66 / 7%), transparent 39%), var(--ink);
+      background: radial-gradient(ellipse at 68% 42%, rgb(var(--violet-rgb) / 8%), transparent 48%), radial-gradient(ellipse at 17% 95%, rgb(var(--gold-rgb) / 7%), transparent 39%), var(--ink);
       color: var(--text);
       font-family: var(--body);
       -webkit-font-smoothing: antialiased;
@@ -44,11 +42,11 @@
       height: 28px;
       display: grid;
       place-items: center;
-      border: 1px solid rgb(196 166 106 / 52%);
+      border: 1px solid rgb(var(--gold-rgb) / 52%);
       border-radius: 7px;
       color: var(--gold);
       font: 16px var(--display);
-      box-shadow: inset 0 0 15px rgb(196 166 106 / 9%);
+      box-shadow: inset 0 0 15px rgb(var(--gold-rgb) / 9%);
     }
     .brand-name { font: 19px var(--display); letter-spacing: .03em; }
     .main-nav { position: relative; display: flex; align-items: center; gap: 32px; height: 100%; }
@@ -88,15 +86,15 @@
       transition: width 180ms ease, transform 180ms ease;
     }
     .interactive-effects .brand:hover {
-      outline: 1px solid rgb(196 166 106 / 58%);
+      outline: 1px solid rgb(var(--gold-rgb) / 58%);
       outline-offset: 3px;
-      filter: drop-shadow(0 0 7px rgb(196 166 106 / 35%));
+      filter: drop-shadow(0 0 7px rgb(var(--gold-rgb) / 35%));
     }
-    .interactive-effects .brand:hover .brand-mark { border-color: var(--gold); box-shadow: 0 0 13px rgb(196 166 106 / 35%); }
-    .interactive-effects .nav-link:hover { color: var(--text); text-shadow: 0 0 12px rgb(196 166 106 / 38%); }
+    .interactive-effects .brand:hover .brand-mark { border-color: var(--gold); box-shadow: 0 0 13px rgb(var(--gold-rgb) / 35%); }
+    .interactive-effects .nav-link:hover { color: var(--text); text-shadow: 0 0 12px rgb(var(--gold-rgb) / 38%); }
     .nav-link:focus-visible, .brand:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
     .legal-page { width: min(940px, 100%); margin: 0 auto; padding: 64px 32px 72px; }
-    .eyebrow { color: #b69b6b; font-size: 10px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; }
+    .eyebrow { color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; }
     h1 { margin: 12px 0 18px; font: 46px/1.08 var(--display); font-weight: 400; }
     .lead { max-width: 800px; margin: 0; color: #c6c1ca; font-size: 15px; line-height: 1.8; }
     .legal-sections { display: grid; gap: 0; margin-top: 40px; border-top: 1px solid var(--line); }
@@ -126,6 +124,8 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
+  <link rel="stylesheet" href="./theme.css">
+  <script src="./theme.js"></script>
 </head>
 <body class="interactive-effects">
   <div class="app-shell">
@@ -138,6 +138,7 @@
         <a class="nav-link" href="./index.html">Home</a>
         <a class="nav-link" href="./clients.html">Clients</a>
         <a class="nav-link" href="./servers.html">Server List</a>
+        <a class="nav-link" href="./create-server.html">Host a Server</a>
         <a class="nav-link" href="./legal.html" aria-current="page">Legal</a>
       </nav>
     </header>

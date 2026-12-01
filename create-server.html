@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090c">
+  <title>How to Create an Eaglercraft Server | Eagler.win</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #09090c;
+      --line: #27252c;
+      --text: #f0eee9;
+      --muted: #89868e;
+      --display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --body: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background: radial-gradient(ellipse at 68% 42%, rgba(var(--violet-rgb), .08), transparent 48%), radial-gradient(ellipse at 17% 95%, rgba(var(--gold-rgb), .07), transparent 39%), var(--ink);
+      color: var(--text);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { font: inherit; }
+    .topbar { height: 74px; display: flex; align-items: center; justify-content: space-between; padding: 0 42px; border-bottom: 1px solid rgb(255 255 255 / 7%); background: rgb(9 9 12 / 78%); }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
+    .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid rgba(var(--gold-rgb), .52); border-radius: 7px; color: var(--gold); font: 16px var(--display); box-shadow: inset 0 0 15px rgba(var(--gold-rgb), .09); }
+    .brand-name { font: 19px var(--display); letter-spacing: .03em; }
+    .main-nav { position: relative; display: flex; align-items: center; gap: 24px; height: 100%; }
+    .nav-link { position: relative; display: grid; height: 100%; align-items: center; color: #77747c; font-size: 11px; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; transition: color 160ms ease, text-shadow 160ms ease; }
+    .nav-link:hover, .nav-link[aria-current="page"] { color: var(--text); }
+    .nav-link[aria-current="page"]::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 1px; background: linear-gradient(90deg, var(--gold), var(--violet)); content: ""; }
+    .interactive-effects .nav-link[aria-current="page"]::after { display: none; }
+    .interactive-effects .main-nav::after { position: absolute; bottom: -1px; left: 0; width: var(--nav-indicator-width, 0px); height: 1px; transform: translateX(var(--nav-indicator-x, 0px)); background: linear-gradient(90deg, var(--gold), var(--violet)); content: ""; pointer-events: none; transition: width 180ms ease, transform 180ms ease; }
+    .interactive-effects .brand:hover { outline: 1px solid rgba(var(--gold-rgb), .58); outline-offset: 3px; filter: drop-shadow(0 0 7px rgba(var(--gold-rgb), .35)); }
+    .interactive-effects .brand:hover .brand-mark { border-color: var(--gold); box-shadow: 0 0 13px rgba(var(--gold-rgb), .35); }
+    .interactive-effects .nav-link:hover { color: var(--text); text-shadow: 0 0 12px rgba(var(--gold-rgb), .38); }
+    .nav-link:focus-visible, .brand:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+    .guide { width: min(940px, 100%); margin: 0 auto; padding: 58px 30px 100px; }
+    .eyebrow { color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; }
+    h1 { margin: 12px 0 16px; font: clamp(38px, 6vw, 56px)/1.08 var(--display); font-weight: 400; }
+    .lead { max-width: 760px; margin: 0; color: #c6c1ca; font-size: 15px; line-height: 1.8; }
+    .knowledge-level { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .75fr); gap: 18px; align-items: end; margin-top: 24px; padding: 18px; border: 1px solid rgba(var(--violet-rgb), .3); border-radius: 7px; background: rgba(var(--violet-rgb), .045); }
+    .knowledge-label { display: block; margin-bottom: 8px; color: #e7dfd0; font-size: 13px; font-weight: 600; }
+    .experience-picker { position: relative; }
+    .experience-trigger { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid #49434f; border-radius: 5px; background: #101014; color: var(--text); text-align: left; cursor: pointer; }
+    .experience-trigger::after { width: 8px; height: 8px; flex: 0 0 8px; transform: translateY(-2px) rotate(45deg); border-right: 1px solid var(--gold); border-bottom: 1px solid var(--gold); content: ""; transition: transform 160ms ease; }
+    .experience-trigger[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+    .experience-trigger:focus-visible, .experience-option:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .experience-options { position: absolute; z-index: 5; top: calc(100% + 6px); right: 0; left: 0; padding: 5px; border: 1px solid #49434f; border-radius: 6px; background: #111116; box-shadow: 0 12px 30px rgb(0 0 0 / 45%); }
+    .experience-options[hidden] { display: none; }
+    .experience-option { display: block; width: 100%; padding: 10px 11px; border: 0; border-radius: 4px; background: transparent; color: #c6c1ca; text-align: left; cursor: pointer; }
+    .experience-option:hover, .experience-option[aria-selected="true"] { background: rgba(var(--violet-rgb), .14); color: var(--text); }
+    .knowledge-level p { margin: 0; font-size: 12px; }
+    .level-specific { margin: 12px 0 0; padding: 10px 12px; border-left: 2px solid rgba(var(--violet-rgb), .62); background: rgba(var(--violet-rgb), .045); }
+    .level-specific [data-level] { display: none; margin: 0; font-size: 12px; }
+    body[data-knowledge-level="beginner"] .level-specific [data-level="beginner"],
+    body[data-knowledge-level="comfortable"] .level-specific [data-level="comfortable"],
+    body[data-knowledge-level="experienced"] .level-specific [data-level="experienced"] { display: block; }
+    .guide-section { margin-top: 40px; }
+    h2 { margin: 0 0 13px; font: 27px/1.2 var(--display); font-weight: 400; }
+    h3 { margin: 24px 0 8px; color: #e7dfd0; font: 19px/1.3 var(--display); font-weight: 400; }
+    p, li { color: #aaa5ad; font-size: 13px; line-height: 1.8; }
+    p { margin: 0 0 13px; }
+    ul, ol { margin: 10px 0 0; padding-left: 22px; }
+    li + li { margin-top: 7px; }
+    .guide a { color: var(--gold); text-decoration-color: rgba(var(--gold-rgb), .45); text-underline-offset: 3px; }
+    .guide a:hover { color: var(--text); }
+    .callout { margin-top: 22px; padding: 16px 18px; border: 1px solid rgba(var(--gold-rgb), .28); border-left: 2px solid var(--gold); border-radius: 5px; background: rgba(var(--gold-rgb), .045); }
+    .callout strong { color: #e7dfd0; font-size: 12px; font-weight: 600; }
+    .callout p { margin: 5px 0 0; font-size: 12px; }
+    .guide details { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 5px; background: rgba(255, 255, 255, .018); }
+    .guide summary { color: #e7dfd0; font-size: 12px; cursor: pointer; }
+    .guide details > :last-child { margin-bottom: 0; }
+    .version-details { border-color: rgba(var(--violet-rgb), .26) !important; }
+    .steps { display: grid; gap: 16px; margin: 18px 0 0; padding: 0; list-style: none; counter-reset: guide-step; }
+    .steps > li { position: relative; min-width: 0; margin: 0; padding: 18px 20px 19px 58px; border: 1px solid var(--line); border-radius: 7px; background: linear-gradient(110deg, #121216, #101014); counter-increment: guide-step; }
+    .steps > li::before { position: absolute; top: 18px; left: 19px; display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid rgba(var(--violet-rgb), .42); border-radius: 5px; color: var(--violet); content: counter(guide-step, decimal-leading-zero); font: 12px var(--display); }
+    .steps h3 { margin: 0 0 7px; }
+    .steps p:last-child { margin-bottom: 0; }
+    .step-actions { margin-top: 12px; padding-left: 24px; }
+    .step-actions li { padding-left: 3px; }
+    .platform-card ol { margin-top: 8px; padding-left: 20px; }
+    .platform-card li { font-size: 12px; }
+    .java-version-table { margin: 14px 0 8px; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+    .java-version-table table { width: 100%; border-collapse: collapse; text-align: left; }
+    .java-version-table th, .java-version-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); color: #c6c1ca; font-size: 12px; line-height: 1.5; }
+    .java-version-table th { background: rgba(var(--violet-rgb), .08); color: #e7dfd0; font-weight: 600; }
+    .java-version-table tr:last-child td { border-bottom: 0; }
+    .table-note { margin: 8px 0 12px; color: var(--muted); font-size: 11px; }
+    .java-version-table:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    code { color: #e4d8c0; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    pre { margin: 12px 0 14px; padding: 14px 16px; overflow-x: auto; border: 1px solid #302d35; border-radius: 5px; background: #0c0c10; color: #e4d8c0; font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .platform-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .platform-card { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 7px; background: linear-gradient(110deg, #121216, #101014); }
+    .platform-card h3 { margin: 0 0 8px; }
+    .platform-card p { margin-bottom: 8px; }
+    .checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; margin-top: 16px; padding: 0; list-style: none; }
+    .checklist li { margin: 0; padding-left: 17px; position: relative; }
+    .checklist li::before { position: absolute; left: 0; color: var(--gold); content: "•"; }
+    .source-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 14px; }
+    .source-links a { font-size: 12px; }
+    @media (max-width: 900px) {
+      .topbar { padding: 0 20px; }
+      .main-nav { max-width: calc(100% - 180px); gap: 13px; overflow-x: auto; scrollbar-width: none; }
+      .main-nav::-webkit-scrollbar { display: none; }
+      .nav-link { font-size: 9px; }
+      .brand-name { font-size: 17px; }
+    }
+    @media (max-width: 680px) {
+      .topbar { height: 64px; padding: 0 12px; }
+      .brand { gap: 7px; }
+      .brand-mark { width: 25px; height: 25px; }
+      .brand-name { font-size: 15px; }
+      .main-nav { max-width: 70%; gap: 10px; overflow-x: auto; scrollbar-width: none; }
+      .main-nav::-webkit-scrollbar { display: none; }
+      .nav-link { flex: 0 0 auto; font-size: 8px; letter-spacing: 0; }
+      .guide { padding: 42px 20px 90px; }
+      .platform-grid, .checklist, .knowledge-level { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="./theme.css">
+  <script src="./theme.js"></script>
+</head>
+<body class="interactive-effects" data-knowledge-level="beginner">
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Eagler.win home">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span class="brand-name">Eagler.win</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link" href="./index.html">Home</a>
+      <a class="nav-link" href="./clients.html">Clients</a>
+      <a class="nav-link" href="./servers.html">Server List</a>
+      <a class="nav-link" href="./create-server.html" aria-current="page">Host a Server</a>
+      <a class="nav-link" href="./legal.html">Legal</a>
+    </nav>
+  </header>
+
+  <main class="guide">
+    <div class="eyebrow">Self-hosting guide · Eaglercraft 1.12.2–26.2</div>
+    <h1>How to create an Eaglercraft server</h1>
+    <p class="lead">Follow these steps in order to set up Paper, add Eaglercraft support, and let friends connect using a tunnel. This guide is for Mac and Windows and Eaglercraft clients from 1.12.2 through 26.2. You do not need programming skills.</p>
+    <section class="knowledge-level" aria-labelledby="knowledge-level-label">
+      <div>
+        <div class="knowledge-label" id="knowledge-level-label">Knowledge Level</div>
+        <div class="experience-picker">
+          <button class="experience-trigger" id="experience-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="experience-options" aria-describedby="knowledge-level-help">New to servers (no programming needed)</button>
+          <div class="experience-options" id="experience-options" role="listbox" aria-labelledby="knowledge-level-label" hidden>
+            <button class="experience-option" type="button" role="option" aria-selected="true" data-level-value="beginner">New to servers (no programming needed)</button>
+            <button class="experience-option" type="button" role="option" aria-selected="false" data-level-value="comfortable">I know the basics</button>
+            <button class="experience-option" type="button" role="option" aria-selected="false" data-level-value="experienced">I’m experienced</button>
+          </div>
+        </div>
+      </div>
+      <p id="knowledge-level-help" aria-live="polite">The steps explain each action in plain language. No coding is needed. You will first run the server on your computer, then optionally use ngrok to let friends outside your home connect.</p>
+    </section>
+
+    <aside class="callout">
+      <strong>Before you begin</strong>
+      <p><strong>What you are setting up:</strong> Paper is the Minecraft server. EaglerXPaper adds Eaglercraft connections, and ViaVersion plus ViaBackwards help support different game versions. ngrok will give the server a public address. This is not an npm project: Paper runs on Java. You will start it with a copy-and-paste command.</p>
+    </aside>
+
+    <section class="guide-section" aria-labelledby="requirements-heading">
+      <h2 id="requirements-heading">What you need</h2>
+      <div class="level-specific">
+        <p data-level="beginner">You do not need to know how to code. You will download files, put them in a folder, and run one command.</p>
+        <p data-level="comfortable">Have your target Eaglercraft version and matching Paper build in mind before downloading files.</p>
+        <p data-level="experienced">Confirm host resources and the compatibility matrix for the complete target client range before deployment.</p>
+      </div>
+      <ul class="checklist">
+        <li>A Mac or Windows computer with internet</li>
+        <li>At least 4 GB of memory (RAM) is recommended for a small test server</li>
+        <li>About 10 GB of free storage for the server files and world</li>
+        <li>An ngrok account only if friends outside your home will connect</li>
+      </ul>
+    </section>
+
+    <section class="guide-section" aria-labelledby="install-heading">
+      <h2 id="install-heading">Install and start the server</h2>
+      <ol class="steps">
+        <li>
+          <h3>Choose Paper and install Java</h3>
+          <div class="level-specific">
+            <p data-level="beginner">If you are unsure which version to pick, use a Paper version the EaglerXPaper project marks as tested. One server version may not work with every Eaglercraft client.</p>
+            <p data-level="comfortable">Pick a Paper version supported by EaglerXPaper and install a Java version supported by both.</p>
+            <p data-level="experienced">Confirm the exact Paper, EaglerXPaper, Java, and client combination in the compatibility notes.</p>
+          </div>
+          <p><strong>Recommended setup:</strong> use Paper 1.21.11 with Java 25. EaglerXPaper lists Paper 1.21.11 as tested, its install instructions say to use Paper 1.17 or newer, and Paper's current install guide requires Java 25. The client version players use is separate from the Paper server version.</p>
+          <ol class="step-actions">
+            <li>Download Java 25 from <a href="https://adoptium.net/temurin/releases/" target="_blank" rel="noopener noreferrer">Eclipse Temurin</a>. Choose Windows or macOS and the installer that matches your computer. Open the downloaded installer and follow its prompts.</li>
+          </ol>
+          <details class="version-details">
+            <summary>Which Paper version and Java should I use?</summary>
+            <div class="java-version-table" role="region" aria-label="Paper version and Java choice">
+              <table>
+                <thead>
+                  <tr><th scope="col">Paper server version</th><th scope="col">Java to use</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1.17–1.21.11</td><td>Java 25</td></tr>
+                  <tr><td>26.1–26.2</td><td>Java 25</td></tr>
+                  <tr><td>1.12.2–1.16.4</td><td>Not recommended for this setup</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Paper's current install guide requires Java 25. EaglerXPaper's current install instructions say Paper 1.17 or newer, so this guide does not recommend using a Paper 1.12.2 server. Eaglercraft client 1.12.2 is different: it can connect to a newer Paper server when the plugins support that client.</p>
+            <p>EaglerXPaper lists Paper 1.17.1 and 1.21.11–26.2 among its tested versions, all tested on Java 25. The recommended Paper 1.21.11/Java 25 combination follows those notes.</p>
+            <p>Sources: <a href="https://docs.papermc.io/paper/getting-started/" target="_blank" rel="noopener noreferrer">Paper install guide</a> and <a href="https://github.com/PlanetDogeCodes/EaglerXPaper" target="_blank" rel="noopener noreferrer">EaglerXPaper compatibility and install notes</a>.</p>
+          </details>
+        </li>
+        <li>
+          <h3>Make a folder and download Paper</h3>
+          <div class="level-specific">
+            <p data-level="beginner">A folder is just a place to keep the server files together. Do these steps in order, and keep the file ending <code>.jar</code>.</p>
+            <p data-level="comfortable">Keep the downloaded Paper JAR in a dedicated directory and use a consistent filename for the launch command.</p>
+            <p data-level="experienced">Use a dedicated server directory and rename the selected Paper JAR to <code>paper.jar</code>.</p>
+          </div>
+          <ol class="step-actions">
+            <li>Create a folder on your Desktop named <code>eagler-server</code>.</li>
+            <li>Open the <a href="https://papermc.io/downloads/paper" target="_blank" rel="noopener noreferrer">Paper downloads page</a> and download the Paper version you chose in Step 1.</li>
+            <li>Move the downloaded Paper file (the one ending in <code>.jar</code>) into <code>eagler-server</code>.</li>
+            <li>Rename the file to <code>paper.jar</code>. Keep the <code>.jar</code> ending. On Windows, turn on <strong>View → Show → File name extensions</strong> in File Explorer first so you do not accidentally name it <code>paper.jar.jar</code>.</li>
+          </ol>
+        </li>
+        <li>
+          <h3>Start Paper for the first time</h3>
+          <div class="level-specific">
+            <p data-level="beginner">A command window is a text window for starting programs. You only need to copy the command below and press Enter.</p>
+            <p data-level="comfortable">Run the command from the server directory so Java can find <code>paper.jar</code>.</p>
+            <p data-level="experienced">Launch Paper from its working directory; the sample command allocates up to 2 GB of heap.</p>
+          </div>
+          <div class="platform-grid">
+            <div class="platform-card">
+              <h3>On Mac</h3>
+              <ol>
+                <li>Open the Terminal app (search for “Terminal” with Spotlight).</li>
+                <li>Type <code>cd </code> including the space, then drag the <code>eagler-server</code> folder from your Desktop into the Terminal window.</li>
+                <li>Press Enter. Then copy the command below, paste it into Terminal, and press Enter.</li>
+              </ol>
+            </div>
+            <div class="platform-card">
+              <h3>On Windows</h3>
+              <ol>
+                <li>Open the <code>eagler-server</code> folder in File Explorer.</li>
+                <li>Right-click an empty area in the folder and choose <strong>Open in Terminal</strong> (Windows 11). If you do not see it, open PowerShell from the Start menu, type <code>cd </code> (with a space), drag the <code>eagler-server</code> folder into the window, and press Enter.</li>
+                <li>Copy the command below, paste it into the terminal window, and press Enter.</li>
+              </ol>
+            </div>
+          </div>
+          <pre>java -Xms1G -Xmx2G -jar paper.jar --nogui</pre>
+          <p>Text will appear as Paper starts. The first run may take a few minutes. Keep the window open. It will stop and ask you to agree to the server terms; that is expected.</p>
+        </li>
+        <li>
+          <h3>Agree to the server terms (EULA)</h3>
+          <div class="level-specific">
+            <p data-level="beginner">This agreement is required to run the server. Read it. Only continue if you agree.</p>
+            <p data-level="comfortable">Set <code>eula=true</code> only after accepting the Minecraft EULA.</p>
+            <p data-level="experienced">Review the EULA and accept before setting <code>eula=true</code>.</p>
+          </div>
+          <ol class="step-actions">
+            <li>Open the <code>eagler-server</code> folder and find <code>eula.txt</code>.</li>
+            <li>Open it in Notepad (Windows) or TextEdit (Mac). Read the agreement linked inside.</li>
+            <li>If you agree, change <code>eula=false</code> to <code>eula=true</code>, save the file, and close it. If you do not agree, stop here.</li>
+            <li>Go back to the terminal window and run the same command again:<pre>java -Xms1G -Xmx2G -jar paper.jar --nogui</pre></li>
+          </ol>
+          <p>When you see <code>Done</code> in the window, the Paper server is running. Stop it by typing <code>stop</code> in that window and pressing Enter.</p>
+        </li>
+        <li>
+          <h3>Add the Eaglercraft connection add-ons</h3>
+          <div class="level-specific">
+            <p data-level="beginner">These add-ons are extra files that let Eaglercraft players connect and help different versions play together. Download the versions that match your Paper server.</p>
+            <p data-level="comfortable">Install compatible EaglerXPaper, ViaVersion, and ViaBackwards JARs in Paper’s <code>plugins</code> folder.</p>
+            <p data-level="experienced">Confirm the three plugin versions match the Paper build; install their JARs in <code>plugins</code>.</p>
+          </div>
+          <ol class="step-actions">
+            <li>Download compatible versions of <a href="https://github.com/PlanetDogeCodes/EaglerXPaper/releases/latest" target="_blank" rel="noopener noreferrer">EaglerXPaper</a>, <a href="https://hangar.papermc.io/ViaVersion/ViaVersion" target="_blank" rel="noopener noreferrer">ViaVersion</a>, and <a href="https://hangar.papermc.io/ViaVersion/ViaBackwards" target="_blank" rel="noopener noreferrer">ViaBackwards</a>. Check the EaglerXPaper setup notes if you are unsure which files match your Paper version.</li>
+            <li>In <code>eagler-server</code>, open the <code>plugins</code> folder Paper created.</li>
+            <li>Move all three downloaded <code>.jar</code> files into <code>plugins</code>. Do not put them next to <code>paper.jar</code>.</li>
+            <li>Start Paper again by repeating the command from Step 3. Check that the window reports no plugin errors.</li>
+          </ol>
+        </li>
+        <li>
+          <h3>Test it on your computer</h3>
+          <div class="level-specific">
+            <p data-level="beginner">Keep the Paper window open. In a browser Eaglercraft client, add a server with address <code>ws://localhost:25565</code>. This address only works on the same computer that runs Paper.</p>
+            <p data-level="comfortable">Connect a browser client to <code>ws://localhost:25565</code>; test each client version you want to support.</p>
+            <p data-level="experienced">Validate WebSocket connectivity with each target Eaglercraft client; Java-client success alone is insufficient.</p>
+          </div>
+          <p>If it connects, the Eaglercraft plugin setup is working. If the browser says the connection is blocked, the client page may use HTTPS and require a secure WebSocket connection; use the ngrok steps below to get a <code>wss://</code> address. Keep the Paper window open while playing.</p>
+          <details>
+            <summary>Do I need all Eaglercraft versions from 1.12.2 to 26.2?</summary>
+            <p>The client version (what a player opens) is different from the Paper server version (what you downloaded). One server does not automatically accept every client from 1.12.2 through 26.2. First get one tested client/server combination working, then use the EaglerXPaper compatibility notes and test each additional client version you want to allow. Supporting multiple versions depends on Paper, EaglerXPaper, ViaVersion, and ViaBackwards working together.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <section class="guide-section" aria-labelledby="public-heading">
+      <h2 id="public-heading">Give your server a public address with ngrok (optional)</h2>
+      <div class="level-specific">
+        <p data-level="beginner">Skip this section if you only want to play on your computer or home Wi-Fi. ngrok makes a public address that forwards players to your running server without changing router settings.</p>
+        <p data-level="comfortable">ngrok creates an HTTPS tunnel to the Paper port. Eaglercraft connects through its secure WebSocket address.</p>
+        <p data-level="experienced">Expose only the Paper listener through an ngrok HTTP tunnel; verify WebSocket upgrades and use the generated HTTPS hostname with the WSS scheme.</p>
+      </div>
+      <p>To let friends outside your home join, finish the local setup above first. You need one more tool called ngrok. It creates a public address and forwards connections to your server, so you do not have to change your router settings.</p>
+      <ol class="step-actions">
+        <li>Keep the Paper server running and confirm EaglerXPaper loaded without errors.</li>
+        <li>Create an account at <a href="https://ngrok.com/" target="_blank" rel="noopener noreferrer">ngrok.com</a>, then install ngrok using its <a href="https://ngrok.com/download" target="_blank" rel="noopener noreferrer">download page</a>.
+          <ul>
+            <li><strong>Mac:</strong> follow the macOS download instructions. If you already use Homebrew, you can install it with <code>brew install ngrok</code>.</li>
+            <li><strong>Windows:</strong> download the Windows version and follow its install steps. If you get a ZIP file, extract it and keep <code>ngrok.exe</code> in a folder you can find.</li>
+          </ul>
+        </li>
+        <li>Open ngrok's <a href="https://dashboard.ngrok.com/get-started/your-authtoken" target="_blank" rel="noopener noreferrer">authtoken page</a>. Copy the setup command shown there. Open a <strong>second</strong> Terminal/PowerShell window and paste that command. This links ngrok to your account. Keep the token private; never share a screenshot or command containing it.</li>
+        <li>In that second window, start a web tunnel to Paper's default port by entering:<pre>ngrok http 25565</pre>If Windows says it cannot find <code>ngrok</code> and you downloaded a ZIP, open PowerShell in the folder containing <code>ngrok.exe</code> and use <code>.\ngrok.exe http 25565</code> instead.</li>
+        <li>ngrok will display a public address beginning with <code>https://</code>. Leave both the Paper and ngrok windows open. Closing either one takes the server offline.</li>
+        <li>Give Eaglercraft players that address with <code>wss://</code> instead of <code>https://</code>. For example, change <code>https://example.ngrok-free.app</code> to <code>wss://example.ngrok-free.app</code>. Enter just the <code>wss://</code> address as the server address in the client.</li>
+        <li>Ask a friend using a different internet connection to test it. When you are finished, type <code>Ctrl+C</code> in the ngrok window to stop the public tunnel, then type <code>stop</code> in the Paper window.</li>
+      </ol>
+      <p class="table-note">The free ngrok plan may change the public address when you restart and may have usage limits. Check ngrok's current account terms before sharing the address.</p>
+      <details>
+        <summary>Why doesn't this guide use BungeeCord?</summary>
+        <p><a href="https://github.com/NullClock/Eagler-Server-Tutorial" target="_blank" rel="noopener noreferrer">NullClock's community tutorial</a> uses a separate BungeeCord proxy and its EaglerXServer plugin. This guide keeps the same broad order—start Paper, accept its EULA, add Eaglercraft support, then make it reachable—but uses EaglerXPaper directly on Paper, so there is no second server to install or keep running. If you specifically want BungeeCord or Velocity, follow the separate <a href="https://github.com/lax1dude/eaglerxserver#readme" target="_blank" rel="noopener noreferrer">EaglerXServer proxy instructions</a>; do not mix the two setups.</p>
+      </details>
+    </section>
+
+    <section class="guide-section" aria-labelledby="troubleshooting-heading">
+      <h2 id="troubleshooting-heading">If it does not work</h2>
+      <div class="level-specific">
+        <p data-level="beginner">Check that Java is installed, the Paper file is named <code>paper.jar</code>, and you typed the command while in the <code>eagler-server</code> folder. If you see an error, ask for help and share the error text—but never share passwords.</p>
+        <p data-level="comfortable">Check the console error first, then verify Java/Paper compatibility, plugin loading, and whether the issue occurs locally or only remotely.</p>
+        <p data-level="experienced">Use startup logs to isolate JVM/build mismatch, plugin dependency failures, bind/firewall issues, and WebSocket/TLS proxy errors.</p>
+      </div>
+      <details>
+        <summary>More troubleshooting</summary>
+        <ul>
+          <li><strong>Java is not recognized:</strong> restart your command window after installing Java.</li>
+          <li><strong>The server closes:</strong> check the error shown in the command window and confirm the Paper/Java versions match.</li>
+          <li><strong>The add-ons fail to load:</strong> check the EaglerXPaper setup notes and use compatible plugin versions.</li>
+          <li><strong>Friends cannot join:</strong> first confirm the server works at home. Public access needs router, firewall, and secure WebSocket setup.</li>
+        </ul>
+      </details>
+      <div class="source-links" aria-label="Setup references">
+        <a href="https://github.com/PlanetDogeCodes/EaglerXPaper" target="_blank" rel="noopener noreferrer">EaglerXPaper setup and compatibility</a>
+        <a href="https://docs.papermc.io/paper/getting-started/" target="_blank" rel="noopener noreferrer">Paper setup guide</a>
+        <a href="https://hangar.papermc.io/ViaVersion/ViaVersion" target="_blank" rel="noopener noreferrer">ViaVersion downloads</a>
+        <a href="https://hangar.papermc.io/ViaVersion/ViaBackwards" target="_blank" rel="noopener noreferrer">ViaBackwards downloads</a>
+        <a href="https://ngrok.com/docs/" target="_blank" rel="noopener noreferrer">ngrok documentation</a>
+        <a href="https://github.com/NullClock/Eagler-Server-Tutorial" target="_blank" rel="noopener noreferrer">NullClock’s community tutorial (BungeeCord setup)</a>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content" target="_blank" rel="noopener noreferrer">Why HTTPS pages can block insecure connections</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const knowledgePicker = document.querySelector(".experience-picker");
+      const knowledgeTrigger = document.querySelector("#experience-trigger");
+      const knowledgeOptions = [...document.querySelectorAll(".experience-option")];
+      const knowledgeHelp = document.querySelector("#knowledge-level-help");
+      const knowledgeOptionsList = document.querySelector("#experience-options");
+      const levelNames = {
+        beginner: "New to servers (no programming needed)",
+        comfortable: "I know the basics",
+        experienced: "I’m experienced"
+      };
+      const levelHelp = {
+        beginner: "Start here if you have never hosted a server. You do not need programming skills: follow the steps and use the ready-made commands. Getting it online for people outside your home is more advanced, so test privately first.",
+        comfortable: "Each step now includes practical setup guidance. Use the compatibility notes when choosing Paper, Java, and plugin versions.",
+        experienced: "Each step now focuses on compatibility checks and implementation details for Paper, Java, plugins, and networking."
+      };
+
+      if (knowledgePicker && knowledgeTrigger && knowledgeOptionsList && knowledgeHelp) {
+        const closeOptions = (returnFocus = false) => {
+          knowledgeOptionsList.hidden = true;
+          knowledgeTrigger.setAttribute("aria-expanded", "false");
+          if (returnFocus) knowledgeTrigger.focus();
+        };
+
+        const openOptions = (focusIndex = -1) => {
+          knowledgeOptionsList.hidden = false;
+          knowledgeTrigger.setAttribute("aria-expanded", "true");
+          if (focusIndex >= 0) knowledgeOptions[focusIndex]?.focus();
+        };
+
+        const selectLevel = (option) => {
+          const level = option.dataset.levelValue;
+          if (!level || !levelNames[level] || !levelHelp[level]) return;
+          document.body.dataset.knowledgeLevel = level;
+          knowledgeTrigger.textContent = levelNames[level];
+          knowledgeTrigger.setAttribute("aria-label", `Knowledge Level: ${levelNames[level]}`);
+          knowledgeHelp.textContent = levelHelp[level];
+          knowledgeOptions.forEach(item => {
+            item.setAttribute("aria-selected", String(item === option));
+          });
+          closeOptions(true);
+        };
+
+        knowledgeTrigger.setAttribute("aria-label", `Knowledge Level: ${levelNames.beginner}`);
+        knowledgeTrigger.addEventListener("click", () => {
+          if (knowledgeOptionsList.hidden) openOptions();
+          else closeOptions();
+        });
+        knowledgeTrigger.addEventListener("keydown", event => {
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            openOptions(event.key === "ArrowDown" ? 0 : knowledgeOptions.length - 1);
+          }
+        });
+        knowledgeOptions.forEach((option, index) => {
+          option.addEventListener("click", () => selectLevel(option));
+          option.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              closeOptions(true);
+            } else if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "Home" || event.key === "End") {
+              event.preventDefault();
+              const nextIndex = event.key === "Home" ? 0
+                : event.key === "End" ? knowledgeOptions.length - 1
+                : (index + (event.key === "ArrowDown" ? 1 : -1) + knowledgeOptions.length) % knowledgeOptions.length;
+              knowledgeOptions[nextIndex]?.focus();
+            }
+          });
+        });
+        document.addEventListener("pointerdown", event => {
+          if (!knowledgePicker.contains(event.target)) closeOptions();
+        });
+        knowledgePicker.addEventListener("focusout", event => {
+          if (!knowledgePicker.contains(event.relatedTarget)) requestAnimationFrame(() => closeOptions());
+        });
+        document.addEventListener("keydown", event => {
+          if (event.key === "Escape" && !knowledgeOptionsList.hidden) closeOptions(true);
+        });
+      }
+
+      const nav = document.querySelector(".main-nav");
+      if (!nav) return;
+      const links = [...nav.querySelectorAll(".nav-link")];
+      const currentLink = nav.querySelector('.nav-link[aria-current="page"]');
+
+      function moveIndicator(link) {
+        if (!link) return;
+        const navBounds = nav.getBoundingClientRect();
+        const linkBounds = link.getBoundingClientRect();
+        nav.style.setProperty("--nav-indicator-x", `${linkBounds.left - navBounds.left + nav.scrollLeft}px`);
+        nav.style.setProperty("--nav-indicator-width", `${linkBounds.width}px`);
+      }
+
+      function restoreIndicator() {
+        moveIndicator(nav.contains(document.activeElement) ? document.activeElement.closest(".nav-link") : currentLink);
+      }
+
+      links.forEach(link => {
+        link.addEventListener("pointerenter", () => moveIndicator(link));
+        link.addEventListener("focus", () => moveIndicator(link));
+      });
+      nav.addEventListener("pointerleave", restoreIndicator);
+      nav.addEventListener("scroll", restoreIndicator, { passive: true });
+      nav.addEventListener("focusout", () => requestAnimationFrame(restoreIndicator));
+      window.addEventListener("resize", restoreIndicator);
+      restoreIndicator();
+    })();
+  </script>
+  <script src="./starfield.js"></script>
+</body>
+</html>

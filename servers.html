@@ -12,8 +12,6 @@
       --line: #27252c;
       --text: #f0eee9;
       --muted: #89868e;
-      --gold: #c4a66a;
-      --violet: #8c75b7;
       --display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
       --body: "Avenir Next", Avenir, "Segoe UI", sans-serif;
     }
@@ -23,7 +21,7 @@
       min-width: 320px;
       min-height: 100vh;
       margin: 0;
-      background: radial-gradient(ellipse at 68% 42%, rgb(91 67 114 / 8%), transparent 48%), radial-gradient(ellipse at 17% 95%, rgb(169 130 66 / 7%), transparent 39%), var(--ink);
+      background: radial-gradient(ellipse at 68% 42%, rgb(var(--violet-rgb) / 8%), transparent 48%), radial-gradient(ellipse at 17% 95%, rgb(var(--gold-rgb) / 7%), transparent 39%), var(--ink);
       color: var(--text);
       font-family: var(--body);
       -webkit-font-smoothing: antialiased;
@@ -44,11 +42,11 @@
       height: 28px;
       display: grid;
       place-items: center;
-      border: 1px solid rgb(196 166 106 / 52%);
+      border: 1px solid rgb(var(--gold-rgb) / 52%);
       border-radius: 7px;
       color: var(--gold);
       font: 16px var(--display);
-      box-shadow: inset 0 0 15px rgb(196 166 106 / 9%);
+      box-shadow: inset 0 0 15px rgb(var(--gold-rgb) / 9%);
     }
     .brand-name { font: 19px var(--display); letter-spacing: .03em; }
     .main-nav { position: relative; display: flex; align-items: center; gap: 32px; height: 100%; }
@@ -88,32 +86,32 @@
       transition: width 180ms ease, transform 180ms ease;
     }
     .interactive-effects .brand:hover {
-      outline: 1px solid rgb(196 166 106 / 58%);
+      outline: 1px solid rgb(var(--gold-rgb) / 58%);
       outline-offset: 3px;
-      filter: drop-shadow(0 0 7px rgb(196 166 106 / 35%));
+      filter: drop-shadow(0 0 7px rgb(var(--gold-rgb) / 35%));
     }
-    .interactive-effects .brand:hover .brand-mark { border-color: var(--gold); box-shadow: 0 0 13px rgb(196 166 106 / 35%); }
-    .interactive-effects .nav-link:hover { color: var(--text); text-shadow: 0 0 12px rgb(196 166 106 / 38%); }
-    .interactive-effects .server-row:hover { filter: drop-shadow(0 0 7px rgb(196 166 106 / 24%)); }
+    .interactive-effects .brand:hover .brand-mark { border-color: var(--gold); box-shadow: 0 0 13px rgb(var(--gold-rgb) / 35%); }
+    .interactive-effects .nav-link:hover { color: var(--text); text-shadow: 0 0 12px rgb(var(--gold-rgb) / 38%); }
+    .interactive-effects .server-row:hover { filter: drop-shadow(0 0 7px rgb(var(--gold-rgb) / 24%)); }
     .servers-page { width: min(1120px, 100%); margin: 0 auto; padding: 68px 42px 54px; }
     .page-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 31px; }
     .eyebrow { color: #817d84; font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
     h1 { margin: 9px 0 0; font: 42px/1.05 var(--display); font-weight: 400; }
     .server-count { display: flex; align-items: center; gap: 9px; padding-bottom: 4px; color: #a7a1ab; font-size: 11px; }
-    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgb(196 166 106 / 48%); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgb(var(--gold-rgb) / 48%); }
     .list-heading, .server-row { display: grid; grid-template-columns: 48px minmax(190px, 1fr) 110px minmax(235px, 1.1fr) 112px; align-items: center; gap: 16px; }
     .list-heading { min-height: 40px; padding: 0 19px; color: #817d84; font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
     .server-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
     .server-row {
       min-height: 82px;
       padding: 12px 19px;
-      border: 1px solid var(--line);
+      border: 1px solid transparent;
       border-radius: 6px;
-      background: linear-gradient(110deg, #121216, #101014);
+      background: linear-gradient(110deg, #121216, #101014) padding-box, linear-gradient(110deg, rgba(var(--gold-rgb), .35), rgba(var(--violet-rgb), .35)) border-box;
       transition: border-color 160ms ease, background 160ms ease;
     }
-    .server-row:hover { border-color: rgb(196 166 106 / 38%); background: linear-gradient(110deg, #171619, #121116); }
-    .server-index { color: #9c8bb7; font: 14px var(--display); }
+    .server-row:hover { background: linear-gradient(110deg, #171619, #121116) padding-box, linear-gradient(110deg, rgba(var(--gold-rgb), .65), rgba(var(--violet-rgb), .65)) border-box; }
+    .server-index { color: var(--violet); font: 14px var(--display); }
     .server-name { color: #e9e5ed; font: 17px var(--display); }
     .server-version { color: #a7a1ab; font-size: 11px; }
     .server-address { min-width: 0; overflow-wrap: anywhere; color: #c4bcb0; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -126,13 +124,13 @@
       padding: 0 10px;
       border: 1px solid transparent;
       border-radius: 5px;
-      background: linear-gradient(#151419, #151419) padding-box, linear-gradient(115deg, rgb(196 166 106 / 60%), rgb(140 117 183 / 60%)) border-box;
+      background: linear-gradient(#151419, #151419) padding-box, linear-gradient(115deg, rgb(var(--gold-rgb) / 60%), rgb(var(--violet-rgb) / 60%)) border-box;
       color: #e7dfd0;
       font-size: 10px;
       cursor: pointer;
       transition: background 160ms ease;
     }
-    .copy-button:hover { background: linear-gradient(#1a1819, #15141a) padding-box, linear-gradient(115deg, rgb(196 166 106 / 95%), rgb(140 117 183 / 95%)) border-box; }
+    .copy-button:hover { background: linear-gradient(#1a1819, #15141a) padding-box, linear-gradient(115deg, rgb(var(--gold-rgb) / 95%), rgb(var(--violet-rgb) / 95%)) border-box; }
     .copy-button:focus-visible, .nav-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .copy-button[data-copied="true"] { background: linear-gradient(#151419, #151419) padding-box, linear-gradient(115deg, rgb(150 184 144 / 90%), rgb(124 157 119 / 90%)) border-box; color: #c5dbbf; }
     .copy-icon { font-size: 14px; line-height: 1; }
@@ -173,6 +171,8 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
+  <link rel="stylesheet" href="./theme.css">
+  <script src="./theme.js"></script>
 </head>
 <body class="interactive-effects">
   <div class="app-shell">
@@ -185,6 +185,7 @@
         <a class="nav-link" href="./index.html">Home</a>
         <a class="nav-link" href="./clients.html">Clients</a>
         <a class="nav-link" href="./servers.html" aria-current="page">Server List</a>
+        <a class="nav-link" href="./create-server.html">Host a Server</a>
         <a class="nav-link" href="./legal.html">Legal</a>
       </nav>
     </header>
@@ -202,28 +203,28 @@
         <span>No.</span><span>Server</span><span>Version</span><span>Address</span><span></span>
       </div>
       <ol class="server-list" aria-label="Eaglercraft servers">
-        <li class="server-row">
+        <li class="server-row theme-outline-button">
           <span class="server-index">01</span>
           <span class="server-name">Messcraft 26.2</span>
           <span class="server-version">26.2</span>
           <code class="server-address">wss://messcraft.uk</code>
           <button class="copy-button" type="button" data-address="wss://messcraft.uk" aria-label="Copy Messcraft 26.2 address"><span class="copy-icon" aria-hidden="true">&#10697;</span><span>Copy</span></button>
         </li>
-        <li class="server-row">
+        <li class="server-row theme-outline-button">
           <span class="server-index">02</span>
           <span class="server-name">Messcraft 1.12</span>
           <span class="server-version">1.12</span>
           <code class="server-address">wss://messcraft.ovh</code>
           <button class="copy-button" type="button" data-address="wss://messcraft.ovh" aria-label="Copy Messcraft 1.12 address"><span class="copy-icon" aria-hidden="true">&#10697;</span><span>Copy</span></button>
         </li>
-        <li class="server-row">
+        <li class="server-row theme-outline-button">
           <span class="server-index">03</span>
           <span class="server-name">Messcraft 1.8</span>
           <span class="server-version">1.8</span>
           <code class="server-address">wss://x.mess.eu.org</code>
           <button class="copy-button" type="button" data-address="wss://x.mess.eu.org" aria-label="Copy Messcraft 1.8 address"><span class="copy-icon" aria-hidden="true">&#10697;</span><span>Copy</span></button>
         </li>
-        <li class="server-row">
+        <li class="server-row theme-outline-button">
           <span class="server-index">04</span>
           <span class="server-name">Messcraft 1.5</span>
           <span class="server-version">1.5</span>

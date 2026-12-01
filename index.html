@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09090c">
-  <title>Eaglercraft Reimagined | Eagler.win</title>
+  <title>Eaglercraft Launcher | Eagler.win</title>
   <style>
     :root {
       color-scheme: dark;
@@ -14,8 +14,6 @@
       --line: #27252c;
       --text: #f0eee9;
       --muted: #89868e;
-      --gold: #c4a66a;
-      --violet: #8c75b7;
       --display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
       --body: "Avenir Next", Avenir, "Segoe UI", sans-serif;
     }
@@ -27,8 +25,8 @@
       min-height: 100vh;
       margin: 0;
       background:
-        radial-gradient(ellipse at 68% 42%, rgb(91 67 114 / 8%), transparent 48%),
-        radial-gradient(ellipse at 17% 95%, rgb(169 130 66 / 7%), transparent 39%),
+        radial-gradient(ellipse at 68% 42%, rgb(var(--violet-rgb) / 8%), transparent 48%),
+        radial-gradient(ellipse at 17% 95%, rgb(var(--gold-rgb) / 7%), transparent 39%),
         var(--ink);
       color: var(--text);
       font-family: var(--body);
@@ -70,20 +68,20 @@
     .home-kicker { display: flex; align-items: center; gap: 11px; color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
     .home-kicker::before { width: 25px; height: 1px; background: var(--gold); content: ""; }
     .home-title { max-width: 700px; margin: 24px 0 20px; font: clamp(54px, 7.4vw, 100px)/.98 var(--display); font-weight: 400; }
-    .home-title span { display: block; color: #c4a66a; }
+    .home-title span { display: block; color: var(--gold); }
     .home-description { max-width: 410px; margin: 0; color: #aaa5ad; font-size: 14px; line-height: 1.8; }
     .home-actions { display: flex; align-items: center; gap: 23px; margin-top: 32px; }
-    .home-cta { min-height: 46px; display: inline-flex; align-items: center; gap: 22px; padding: 0 16px; border: 1px solid rgb(196 166 106 / 65%); border-radius: 4px; background: linear-gradient(110deg, rgb(196 166 106 / 12%), rgb(140 117 183 / 10%)); color: #eee7dc; font-size: 11px; text-decoration: none; transition: background 160ms ease, border-color 160ms ease, transform 160ms ease; }
-    .home-cta:hover { transform: translateY(-2px); border-color: var(--gold); background: linear-gradient(110deg, rgb(196 166 106 / 20%), rgb(140 117 183 / 16%)); }
+    .home-cta { min-height: 52px; display: inline-flex; align-items: center; gap: 24px; padding: 0 19px; border: 1px solid transparent; border-radius: 6px; background: linear-gradient(110deg, #121216, #101014) padding-box, linear-gradient(110deg, rgba(var(--gold-rgb), .5), rgba(var(--violet-rgb), .5)) border-box; color: #eee7dc; font-size: 12px; text-decoration: none; transition: background 160ms ease, transform 160ms ease; }
+    .home-cta:hover { transform: translateY(-2px); background: linear-gradient(110deg, #1a1819, #15141a) padding-box, linear-gradient(110deg, rgba(var(--gold-rgb), .72), rgba(var(--violet-rgb), .72)) border-box; }
     .home-cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .home-note { color: #77727d; font-size: 10px; letter-spacing: .04em; }
-    .home-art { position: relative; min-height: 430px; }
-    .art-glow { position: absolute; top: 50%; left: 50%; width: 70%; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, rgb(140 117 183 / 12%), transparent 68%); }
-    .art-square { position: absolute; display: block; border: 1px solid rgb(196 166 106 / 45%); background: linear-gradient(145deg, rgb(196 166 106 / 8%), rgb(140 117 183 / 3%)); box-shadow: inset 0 0 35px rgb(140 117 183 / 8%), 0 22px 55px rgb(0 0 0 / 30%); }
-    .art-square--large { top: 17%; left: 24%; width: 46%; aspect-ratio: 1; transform: rotate(12deg); }
-    .art-square--mid { top: 9%; right: 9%; width: 19%; aspect-ratio: 1; transform: rotate(28deg); border-color: rgb(140 117 183 / 65%); }
-    .art-square--small { right: 15%; bottom: 12%; width: 14%; aspect-ratio: 1; transform: rotate(42deg); }
-    .art-square--outline { bottom: 14%; left: 7%; width: 25%; aspect-ratio: 1; transform: rotate(-17deg); background: transparent; border-color: rgb(140 117 183 / 45%); box-shadow: none; }
+    .home-art { position: relative; min-height: 430px; perspective: 900px; }
+    .art-glow { position: absolute; top: 50%; left: 50%; width: 70%; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, rgb(var(--violet-rgb) / 12%), transparent 68%); }
+    .art-square { position: absolute; display: block; border: 1px solid rgb(var(--gold-rgb) / 45%); background: linear-gradient(145deg, rgb(var(--gold-rgb) / 8%), rgb(var(--violet-rgb) / 3%)); box-shadow: inset 0 0 35px rgb(var(--violet-rgb) / 8%), 0 22px 55px rgb(0 0 0 / 30%); transform: translate3d(var(--shift-x, 0px), var(--shift-y, 0px), 0) rotate(var(--angle)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: border-color 240ms ease, box-shadow 240ms ease, transform 180ms ease-out; will-change: transform; }
+    .art-square--large { --angle: 12deg; top: 17%; left: 24%; width: 46%; aspect-ratio: 1; }
+    .art-square--mid { --angle: 28deg; top: 9%; right: 9%; width: 19%; aspect-ratio: 1; border-color: rgb(var(--violet-rgb) / 65%); }
+    .art-square--small { --angle: 42deg; right: 15%; bottom: 12%; width: 14%; aspect-ratio: 1; }
+    .art-square--outline { --angle: -17deg; bottom: 14%; left: 7%; width: 25%; aspect-ratio: 1; background: transparent; border-color: rgb(var(--violet-rgb) / 45%); box-shadow: none; }
     .art-label { position: absolute; right: 1%; bottom: 5%; color: #817d84; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
     .home-bottom { position: absolute; right: clamp(28px, 7vw, 104px); bottom: 25px; left: clamp(28px, 7vw, 104px); display: flex; justify-content: space-between; padding-top: 15px; border-top: 1px solid rgb(255 255 255 / 8%); color: #706c74; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
 
@@ -103,11 +101,11 @@
       height: 28px;
       display: grid;
       place-items: center;
-      border: 1px solid rgb(196 166 106 / 52%);
+      border: 1px solid rgb(var(--gold-rgb) / 52%);
       border-radius: 7px;
       color: var(--gold);
       font: 16px var(--display);
-      box-shadow: inset 0 0 15px rgb(196 166 106 / 9%);
+      box-shadow: inset 0 0 15px rgb(var(--gold-rgb) / 9%);
     }
     .brand-name { font: 19px var(--display); letter-spacing: .03em; }
     .main-nav { position: relative; display: flex; align-items: center; gap: 32px; height: 100%; }
@@ -148,12 +146,12 @@
       transition: width 180ms ease, transform 180ms ease;
     }
     .interactive-effects .brand:hover {
-      outline: 1px solid rgb(196 166 106 / 58%);
+      outline: 1px solid rgb(var(--gold-rgb) / 58%);
       outline-offset: 3px;
-      filter: drop-shadow(0 0 7px rgb(196 166 106 / 35%));
+      filter: drop-shadow(0 0 7px rgb(var(--gold-rgb) / 35%));
     }
-    .interactive-effects .brand:hover .brand-mark { border-color: var(--gold); box-shadow: 0 0 13px rgb(196 166 106 / 35%); }
-    .interactive-effects .nav-link:hover { color: var(--text); text-shadow: 0 0 12px rgb(196 166 106 / 38%); }
+    .interactive-effects .brand:hover .brand-mark { border-color: var(--gold); box-shadow: 0 0 13px rgb(var(--gold-rgb) / 35%); }
+    .interactive-effects .nav-link:hover { color: var(--text); text-shadow: 0 0 12px rgb(var(--gold-rgb) / 38%); }
     .nav-link[aria-disabled="true"] { cursor: default; }
 
     .workspace {
@@ -189,17 +187,17 @@
     }
     .client-button:hover {
       z-index: 1;
-      border-color: rgb(196 166 106 / 55%);
+      border-color: rgb(var(--gold-rgb) / 55%);
       background: linear-gradient(110deg, #1a1819, #15141a);
       color: var(--text);
       transform: scale(1.035);
-      box-shadow: 0 7px 24px rgb(0 0 0 / 28%), 0 0 18px rgb(140 117 183 / 8%);
+      box-shadow: 0 7px 24px rgb(0 0 0 / 28%), 0 0 18px rgb(var(--violet-rgb) / 8%);
     }
     .client-button[aria-pressed="true"] {
       border-color: transparent;
-      background: linear-gradient(#151419, #151419) padding-box, linear-gradient(115deg, rgb(196 166 106 / 83%), rgb(140 117 183 / 75%)) border-box;
+      background: linear-gradient(#151419, #151419) padding-box, linear-gradient(115deg, rgb(var(--gold-rgb) / 83%), rgb(var(--violet-rgb) / 75%)) border-box;
       color: #fff;
-      box-shadow: inset 0 0 20px rgb(140 117 183 / 5%);
+      box-shadow: inset 0 0 20px rgb(var(--violet-rgb) / 5%);
     }
     .client-button.is-bubbling { animation: bubble 380ms cubic-bezier(.2,.8,.2,1); }
     @keyframes bubble { 0% { transform: scale(1); } 48% { transform: scale(1.075); } 100% { transform: scale(1); } }
@@ -210,7 +208,7 @@
       place-items: center;
       border: 1px solid #302d35;
       border-radius: 5px;
-      color: #9c8bb7;
+      color: var(--violet);
       font: 12px var(--display);
     }
     .client-name { font-size: 12px; font-weight: 550; }
@@ -221,7 +219,7 @@
     .page-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 0 auto 25px; width: min(100%, 1030px); }
     .page-heading h1 { margin: 7px 0 0; font: 38px/1.05 var(--display); font-weight: 400; }
     .online-status { display: flex; align-items: center; gap: 8px; padding-bottom: 4px; color: #a7a1ab; font-size: 11px; }
-    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgb(196 166 106 / 48%); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgb(var(--gold-rgb) / 48%); }
     .player-wrap { width: min(100%, 1030px); margin: 0 auto; }
 
     .player-frame {
@@ -230,11 +228,12 @@
       overflow: hidden;
       border: 1px solid transparent;
       border-radius: 8px;
-      background: linear-gradient(#101014, #101014) padding-box, linear-gradient(125deg, rgb(196 166 106 / 55%), #34303a 45%, rgb(140 117 183 / 55%)) border-box;
-      box-shadow: 0 20px 70px rgb(0 0 0 / 38%), 0 0 46px rgb(140 117 183 / 5%);
+      background: linear-gradient(#101014, #101014) padding-box, linear-gradient(125deg, rgb(var(--gold-rgb) / 55%), #34303a 45%, rgb(var(--violet-rgb) / 55%)) border-box;
+      box-shadow: 0 20px 70px rgb(0 0 0 / 38%), 0 0 46px rgb(var(--violet-rgb) / 5%);
     }
     .player-frame::before { position: absolute; z-index: 1; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 5px rgb(0 0 0 / 24%); content: ""; pointer-events: none; }
     #client-frame { width: 100%; height: 100%; display: block; border: 0; background: #101014; }
+
     .loading-screen { position: absolute; z-index: 2; inset: 1px; display: grid; place-items: center; background: rgb(16 16 20 / 96%); color: var(--text); }
     .loading-screen[hidden] { display: none; }
     .loading-content { display: grid; justify-items: center; gap: 14px; padding: 24px; text-align: center; }
@@ -256,14 +255,14 @@
       padding: 0 15px;
       border: 1px solid transparent;
       border-radius: 5px;
-      background: linear-gradient(#151419, #151419) padding-box, linear-gradient(115deg, rgb(196 166 106 / 65%), rgb(140 117 183 / 65%)) border-box;
+      background: linear-gradient(#151419, #151419) padding-box, linear-gradient(115deg, rgb(var(--gold-rgb) / 65%), rgb(var(--violet-rgb) / 65%)) border-box;
       color: #e7dfd0;
       font-size: 11px;
       letter-spacing: .035em;
       cursor: pointer;
       transition: background 160ms ease, transform 160ms ease;
     }
-    .open-button:hover { background: linear-gradient(#1a1819, #15141a) padding-box, linear-gradient(115deg, rgb(196 166 106 / 95%), rgb(140 117 183 / 95%)) border-box; transform: translateY(-1px); }
+    .open-button:hover { background: linear-gradient(#1a1819, #15141a) padding-box, linear-gradient(115deg, rgb(var(--gold-rgb) / 95%), rgb(var(--violet-rgb) / 95%)) border-box; transform: translateY(-1px); }
     .open-button:focus-visible, .client-button:focus-visible, .nav-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .footer-note { width: min(100%, 1030px); margin: 20px auto 0; color: #69666d; font-size: 10px; letter-spacing: .025em; }
 
@@ -321,6 +320,8 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
+  <link rel="stylesheet" href="./theme.css">
+  <script src="./theme.js"></script>
 </head>
 <body class="interactive-effects">
   <div class="app-shell">
@@ -333,6 +334,7 @@
         <a class="nav-link" href="./index.html" aria-current="page">Home</a>
         <a class="nav-link" href="./clients.html">Clients</a>
         <a class="nav-link" href="./servers.html">Server List</a>
+        <a class="nav-link" href="./create-server.html">Host a Server</a>
         <a class="nav-link" href="./legal.html">Legal</a>
       </nav>
     </header>
@@ -341,10 +343,10 @@
       <section class="home-hero" aria-labelledby="home-title">
         <div class="home-copy">
           <div class="home-kicker">Eagler.win</div>
-          <h1 class="home-title" id="home-title">Eaglercraft <span>Reimagined</span></h1>
+          <h1 class="home-title" id="home-title">Eaglercraft <span>Launcher</span></h1>
           <p class="home-description">An all in one site for all of your Eaglercraft needs. Built from the community for the community.</p>
           <div class="home-actions">
-            <a class="home-cta" href="./clients.html">Browse clients <span aria-hidden="true">&#8594;</span></a>
+            <a class="home-cta theme-outline-button" href="./clients.html">Browse clients <span aria-hidden="true">&#8594;</span></a>
             <span class="home-note">Last Update Nov 18, 2026</span>
           </div>
         </div>
@@ -371,8 +373,8 @@
         <div class="client-list" role="group" aria-label="Choose a client">
           <button class="client-button" type="button" data-client="0" aria-pressed="true"><span class="client-index">01</span><span class="client-name">Eaglercraft 26.2</span><span class="client-status">Ready</span></button>
           <button class="client-button" type="button" data-client="1" aria-pressed="false"><span class="client-index">02</span><span class="client-name">Eaglercraft 1.12.2</span><span class="client-status">Ready</span></button>
-          <button class="client-button" type="button" data-client="2" aria-pressed="false"><span class="client-index">03</span><span class="client-name">Eaglercraft Galactic</span><span class="client-status">Ready</span></button>
-          <button class="client-button" type="button" data-client="3" aria-pressed="false"><span class="client-index">04</span><span class="client-name">Eaglercraft Tuff Client</span><span class="client-status">Ready</span></button>
+          <button class="client-button" type="button" data-client="2" aria-pressed="false"><span class="client-index">03</span><span class="client-name">Galactic Client</span><span class="client-status">Ready</span></button>
+          <button class="client-button" type="button" data-client="3" aria-pressed="false"><span class="client-index">04</span><span class="client-name">Tuff Client</span><span class="client-status">Ready</span></button>
         </div>
         <p class="sidebar-note">Choose a client to open its launcher preview.</p>
       </aside>
@@ -389,11 +391,12 @@
         <section class="player-wrap" aria-label="Selected client">
           <div class="player-frame">
             <iframe id="client-frame" title="Eaglercraft 26.2" loading="eager" tabindex="0" allow="fullscreen; gamepad"></iframe>
+            <button class="frame-fullscreen-button" id="frame-fullscreen" type="button" aria-label="Open client fullscreen" title="Open client fullscreen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5H2.5v3M10.5 2.5h3v3M13.5 10.5v3h-3M5.5 13.5h-3v-3" /></svg><span>Fullscreen</span></button>
             <div class="loading-screen" id="client-loading" role="status" aria-live="polite" hidden><div class="loading-content"><span class="loading-spinner" aria-hidden="true"></span><span class="loading-message" id="loading-message">Loading client...</span></div></div>
           </div>
           <div class="player-footer">
             <div class="selected-client"><span class="section-label">Selected client</span><div class="selected-name" id="selected-name">Eaglercraft 1.12.2</div></div>
-            <a class="open-button" id="open-client" href="#" title="Open this client fullscreen">Open fullscreen <span aria-hidden="true">↗</span></a>
+            <a class="open-button" id="open-client" href="#" title="Open this client in a new tab" target="_blank" rel="noopener noreferrer">Open in New Tab <span aria-hidden="true">↗</span></a>
           </div>
         </section>
         <p class="footer-note">Client files will appear here once connected.</p>
@@ -405,8 +408,8 @@
     const clients = [
       { name: "Eaglercraft 26.2", url: "./Eaglercraft26.html", available: true },
       { name: "Eaglercraft 1.12.2", url: "./Eaglercraft12.html", available: true },
-      { name: "Eaglercraft Galactic", url: "./EaglercraftGalactic.html", available: true },
-      { name: "Eaglercraft Tuff Client", url: "./EaglercraftTuff.html", available: true }
+      { name: "Galactic Client", url: "./EaglercraftGalactic.html", available: true },
+      { name: "Tuff Client", url: "./EaglercraftTuff.html", available: true }
     ];
 
     const frame = document.querySelector("#client-frame");
@@ -414,9 +417,34 @@
     const loadingMessage = document.querySelector("#loading-message");
     const selectedName = document.querySelector("#selected-name");
     const openClient = document.querySelector("#open-client");
+    const playerFrame = document.querySelector(".player-frame");
+    const fullscreenButton = document.querySelector("#frame-fullscreen");
+    const fullscreenLabel = fullscreenButton.querySelector("span");
     const buttons = [...document.querySelectorAll(".client-button")];
     let activeClient = clients[0];
     let selectionRequest = 0;
+
+    function updateFullscreenButton() {
+      const isFullscreen = document.fullscreenElement === playerFrame;
+      fullscreenLabel.textContent = isFullscreen ? "Exit Fullscreen" : "Fullscreen";
+      fullscreenButton.setAttribute("aria-label", isFullscreen ? "Exit client fullscreen" : "Open client fullscreen");
+      fullscreenButton.title = isFullscreen ? "Exit client fullscreen" : "Open client fullscreen";
+    }
+
+    fullscreenButton.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement === playerFrame) await document.exitFullscreen();
+        else await playerFrame.requestFullscreen();
+        updateFullscreenButton();
+      } catch (error) {
+        console.error("Could not change client fullscreen state.", error);
+        fullscreenLabel.textContent = "Fullscreen unavailable";
+        fullscreenButton.setAttribute("aria-label", "Client fullscreen is unavailable");
+        fullscreenButton.title = "Client fullscreen is unavailable in this browser.";
+      }
+    });
+
+    document.addEventListener("fullscreenchange", updateFullscreenButton);
 
     function previewDocument(client) {
       const safeName = client.name.replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[character]);
@@ -500,6 +528,57 @@
       nav.addEventListener("focusout", () => requestAnimationFrame(restoreIndicator));
       window.addEventListener("resize", restoreIndicator);
       restoreIndicator();
+    })();
+  </script>
+  <script>
+    (() => {
+      const art = document.querySelector(".home-art");
+      if (!art) return;
+
+      const interactionArea = art.closest(".home-hero") || art;
+      const squares = [...art.querySelectorAll(".art-square")];
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let frameId = 0;
+      let pointerX = 0;
+      let pointerY = 0;
+
+      function reset() {
+        squares.forEach(square => {
+          square.style.removeProperty("--shift-x");
+          square.style.removeProperty("--shift-y");
+          square.style.removeProperty("--tilt-x");
+          square.style.removeProperty("--tilt-y");
+        });
+      }
+
+      interactionArea.addEventListener("pointermove", event => {
+        if (reducedMotion.matches || event.pointerType === "touch") return;
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        if (frameId) return;
+
+        frameId = window.requestAnimationFrame(() => {
+          frameId = 0;
+          const bounds = interactionArea.getBoundingClientRect();
+          const x = (pointerX - bounds.left) / bounds.width;
+          const y = (pointerY - bounds.top) / bounds.height;
+          const horizontal = (x - 0.5) * 2;
+          const vertical = (y - 0.5) * 2;
+
+          squares.forEach((square, index) => {
+            const depth = 1 + index * 0.45;
+            square.style.setProperty("--shift-x", `${-horizontal * 8 * depth}px`);
+            square.style.setProperty("--shift-y", `${-vertical * 8 * depth}px`);
+            square.style.setProperty("--tilt-x", `${vertical * 5 * depth}deg`);
+            square.style.setProperty("--tilt-y", `${-horizontal * 5 * depth}deg`);
+          });
+        });
+      });
+
+      interactionArea.addEventListener("pointerleave", reset);
+      reducedMotion.addEventListener?.("change", event => {
+        if (event.matches) reset();
+      });
     })();
   </script>
   <script src="./starfield.js"></script>
